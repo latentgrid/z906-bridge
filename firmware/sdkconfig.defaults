@@ -1,0 +1,26 @@
+CONFIG_IDF_TARGET="esp32"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHFREQ_80M=y
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+CONFIG_LOG_DEFAULT_LEVEL_WARN=y
+# a new version that doesn't come up is rolled back by the bootloader
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# no Bluetooth
+CONFIG_BT_ENABLED=n
+# MQTT without TLS or websockets (a plain broker on the LAN)
+CONFIG_MQTT_TRANSPORT_SSL=n
+CONFIG_MQTT_TRANSPORT_WEBSOCKET=n
+# crash reports (summary from the core dump in flash)
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+CONFIG_ESP_COREDUMP_DATA_FORMAT_ELF=y
+CONFIG_ESP_COREDUMP_CHECKSUM_CRC32=y
+# 1 ms ticks (the z906 task's 5 ms wait for the amp's bytes is 0 ticks at the default 100 Hz: it would spin)
+CONFIG_FREERTOS_HZ=1000
+# MQTT's task looks at what's queued every 20 ms (its default: every second, unless something comes in): a change
+# of the speakers' state reaches Home Assistant at once instead of up to a second late
+CONFIG_MQTT_USE_CUSTOM_CONFIG=y
+CONFIG_MQTT_POLL_READ_TIMEOUT_MS=20
